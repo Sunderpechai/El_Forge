@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Forge Andon Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="live-badge">LIVE DASHBOARD</div>
+      <h1 class="title">El Forge ANDON SYSTEM DASHBOARD</h1>
+      <div class="datetime">
+        <span class="label">Date:</span>
+        <span class="value" id="current-date">__/__/____</span>
+        <span class="label">Time:</span>
+        <span class="value" id="current-time">__:__:__</span>
+      </div>
+      <div class="logo-box">
+        <img src="{{ url_for('static', filename='logo1.png') }}" alt="Logo" class="logo-img">
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-grid">
+      <!-- LEFT: Forging Shop -->
+      <div class="forging-shop">
+        <div class="section-header">FORGING SHOP - PRESS OPERATIONS</div>
+        
+        <div class="forging-header-row">
+          <div class="header-cell wide"><div>IBH</div></div>
+          <div class="header-cell">Line</div>
+          <div class="header-cell wide"><div>Press Operations</div></div>
+          <div class="header-cell wide header-trim"><div>Trimming Press</div></div>
+        </div>
+        
+        <div class="forging-rows" id="forging-rows"></div>
+      </div>
+
+      <!-- RIGHT: Combined Shops -->
+      <div class="combined-shops">
+        <!-- Raw Material Shop -->
+        <div class="raw-shop">
+          <div class="section-header">RAW MATERIAL SHOP - CUTTING OPERATIONS</div>
+          <div class="raw-grid" id="raw-grid"></div>
+        </div>
+
+        <!-- Heat Treatment & Finishing -->
+        <div class="ht-shop">
+          <div class="section-header">HEAT TREATMENT & FINISHING LINE / POST OPERATIONS</div>
+          
+          <div class="ht-sb-grid">
+            <div class="ht-section">
+              <div class="black-strip-header">HEAT TREATMENT</div>
+              <div class="ht-grid" id="ht-grid"></div>
+            </div>
+            <div class="sb-section">
+              <div class="black-strip-header">SHOT BLASTING</div>
+              <div class="sb-grid" id="sb-grid"></div>
+            </div>
+          </div>
+
+          <div class="mpi-section">
+            <div class="black-strip-header">MPI Inspection Stations</div>
+            <div class="mpi-grid" id="mpi-grid"></div>
+          </div>
+
+          <div class="quote-section">
+            <div class="motivational-quote">
+              <div class="quote-icon">&#10077;</div>
+              <div class="quote-content">
+                <p class="quote-text">"Excellence is not a destination; it is a continuous journey that never ends."</p>
+                <div class="quote-author">
+                  <span>—</span>
+                  <span>Quality through precision, efficiency through teamwork.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Legend -->
+    <div class="status-legend">
+      <span class="legend-label">Legend:</span>
+      <div class="legend-items">
+        <div class="legend-item">
+          <div class="legend-dot running"></div>
+          <span class="legend-text running-text">Running</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot tool-repair"></div>
+          <span class="legend-text tool-repair-text">Tool Repair</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot breakdown"></div>
+          <span class="legend-text breakdown-text">Breakdown</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot dtr"></div>
+          <span class="legend-text dtr-text">DTR</span>
+        </div>
+      </div>
+      <div class="legend-note">• All fields are editable for real-time updates</div>
+    </div>
+  </main>
+
+  <!-- Update Dialog -->
+  <div class="dialog-overlay" id="dialog-overlay">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 class="dialog-title">Update Operational Status</h2>
+        <p class="dialog-description">Configure machine "<span id="dialog-machine-name"></span>" status and production data.</p>
+      </div>
+      
+      <div class="dialog-body">
+        <div class="form-group">
+          <label class="form-label">Machine Status</label>
+          <select id="status-select" class="form-select">
+            <option value="Running">Running</option>
+            <option value="Tool Repair">Tool Repair</option>
+            <option value="Breakdown">Breakdown</option>
+            <option value="DTR">DTR</option>
+          </select>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="form-group">
+          <label class="form-label">Current Product</label>
+          <input type="text" id="product-input" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Customer</label>
+          <input type="text" id="customer-input" class="form-input">
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn btn-ghost" id="btn-cancel">Cancel</button>
+        <button class="btn btn-primary" id="btn-save">Update Status</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
